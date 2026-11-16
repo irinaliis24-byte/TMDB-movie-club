@@ -12,7 +12,7 @@ import type {MovieData} from '@/entities/movie/api/movieListApi.types.ts';
 import {useGetDetailsQuery} from '@/shared/api/configApi.ts';
 import {MoviesBlock} from '@/widgets/Movie/MoviesBlock/MoviesBlock.tsx';
 import {createMovieCategoryData} from '@/shared/utils/createMovieCategoryData.ts';
-import {ButtonLink} from '@/shared/ui/ButtonLink';
+import {Link} from 'react-router';
 
 
 export const MainPage = () => {
@@ -49,10 +49,10 @@ export const MainPage = () => {
                     <SearchMovieForm/>
                 </div>
             </div>
-            <div className={s.backgroundMovieTitle}>
+            <Link to={`/movie/${coverMovie.id}`} className={s.backgroundMovieTitle}>
                 {coverMovie.title}
-                <ButtonLink path={`/movie/${coverMovie.id}`}>About</ButtonLink>
-            </div>
+                {/*<ButtonLink path={`/movie/${coverMovie.id}`}>About</ButtonLink>*/}
+            </Link>
         </section>
         {movieBlockData.map((item) => <MoviesBlock key={item.title} path={item.path} title={item.title} items={item.items} baseUrl={baseUrl}/>)}
     </section>

@@ -72,3 +72,9 @@
 .reset:hover {
     color: var(--tertiary-color);
 }
+
+@media (max-width: 1023px) {
+    .filters {
+        max-width: 100%;
+    }
+}

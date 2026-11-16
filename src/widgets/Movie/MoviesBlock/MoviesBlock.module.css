@@ -6,10 +6,66 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
     margin-bottom: 20px;
 }
 
 .movieBlock {
     display: flex;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px
+}
+
+.movieBlock > * {
+    flex: 1 1 calc((100% - 120px) / 6);
+    min-width: 0;
+    max-width: calc((100% - 120px) / 6);
+}
+
+@media (max-width: 1023px) {
+    .wrapper {
+        margin-top: 60px;
+    }
+
+    .movieBlock {
+        gap: 20px;
+    }
+
+    .movieBlock > * {
+        flex: 1 1 calc((100% - 60px) / 3);
+        max-width: calc((100% - 60px) / 3);
+    }
+}
+
+@media (max-width: 767px) {
+    .wrapper {
+        margin-top: 45px;
+    }
+
+    .blockHeader {
+        margin-bottom: 16px;
+    }
+
+    .movieBlock {
+        gap: 16px;
+    }
+
+    .movieBlock > * {
+        flex: 0 0 calc((100% - 16px) / 2);
+        max-width: calc((100% - 16px) / 2);
+    }
+}
+
+/* Small mobile */
+
+@media (max-width: 380px) {
+    .movieBlock {
+        gap: 12px;
+    }
+
+    .movieBlock > * {
+        flex-basis: calc((100% - 12px));
+        max-width: calc((100% - 12px));
+    }
 }

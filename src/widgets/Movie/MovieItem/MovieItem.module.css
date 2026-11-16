@@ -1,4 +1,8 @@
 .itemContainer {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
     &:hover .likeButton {
         opacity: 1;
         visibility: visible;
@@ -6,16 +10,39 @@
 }
 
 .titleLink {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    overflow: hidden;
+
     font-family: var(--font-main), sans-serif;
     font-size: var(--font-size-base);
+    line-height: 1.4;
+
     color: var(--text-color);
     margin-top: 12px;
+}
+
+@media (max-width: 480px) {
+    .titleLink {
+        font-size: 14px;
+        margin-top: 8px;
+    }
+
+    .likeButton {
+        width: 34px;
+        height: 34px;
+        top: 6px;
+        right: 6px;
+    }
 }
 
 .cover {
     position: relative;
     overflow: hidden;
     border-radius: 16px;
+    aspect-ratio: 2 / 3;
 }
 
 .poster {
@@ -24,9 +51,11 @@
     min-height: 278px;
     height: 100%;
     object-fit: cover;
-    &:hover {
-        transform: scale(1.05);
-        transition: all 0.3s ease;
+    transition: transform 0.3s ease;
+    @media (hover: hover) {
+        .cover:hover .poster {
+            transform: scale(1.05);
+        }
     }
 }
 
@@ -45,43 +74,47 @@
 
     width: 40px;
     height: 40px;
-    border: none;
-    border-radius: 50%;
-    cursor: pointer;
 
     display: flex;
     justify-content: center;
     align-items: center;
-}
 
-@media (hover: none) {
-    .likeButton {
-        opacity: 1;
-        visibility: visible;
-    }
-}
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
 
-.liked {
-    background-color: #ffffff;
+    transition:
+            opacity 0.2s ease,
+            visibility 0.2s ease,
+            background-color 0.2s ease;
 }
 
 .default {
     background-color: rgb(0 0 0 / 70%);
+}
 
-    opacity: 0;
-    visibility: hidden;
+.liked {
+    background-color: #fff;
+}
 
-    transition:
-            opacity 0.2s ease,
-            visibility 0.2s ease;
-
-    &:hover {
-        background-color: rgb(0 0 0 / 90%);
+/* Десктоп */
+@media (hover: hover) and (pointer: fine) {
+    .default {
+        opacity: 0;
+        visibility: hidden;
     }
 
-    &:focus-visible {
+    .itemContainer:hover .likeButton,
+    .likeButton:focus-visible {
         opacity: 1;
         visibility: visible;
-        outline: 2px solid white;
+    }
+}
+
+/* Сенсорные устройства */
+@media (hover: none), (pointer: coarse) {
+    .likeButton {
+        opacity: 1;
+        visibility: visible;
     }
 }

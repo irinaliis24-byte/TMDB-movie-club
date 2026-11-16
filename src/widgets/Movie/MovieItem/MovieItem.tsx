@@ -11,10 +11,9 @@ type MovieItemProps = {
     movie: FavoriteMovie
     baseUrl: string | undefined
     posterSize: PosterSize
-    itemWidth: string
 }
 
-export const MovieItem = ({movie, baseUrl, posterSize, itemWidth}: MovieItemProps) => {
+export const MovieItem = ({movie, baseUrl, posterSize}: MovieItemProps) => {
 
     const dispatch = useAppDispatch()
     const isFavorite = useAppSelector(selectIsFavorite(movie.id))
@@ -30,7 +29,7 @@ export const MovieItem = ({movie, baseUrl, posterSize, itemWidth}: MovieItemProp
         dispatch(toggleFavorite({id: movie.id, title: movie.title, poster_path: movie.poster_path, vote_average: movie.vote_average}))
     }
 
-    return <div className={s.itemContainer} style={{width: itemWidth}}>
+    return <div className={s.itemContainer}>
         <div className={s.cover}>
             <Link to={`/movie/${movie.id}`}>
                 <img src={posterSrc} alt={imageAlt} className={s.poster}/>

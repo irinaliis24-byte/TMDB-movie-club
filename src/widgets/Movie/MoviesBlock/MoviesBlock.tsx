@@ -21,11 +21,14 @@ export const MoviesBlock = ({baseUrl, title, path, items}: Props) => {
             {path && <ButtonLink path={path}> View More </ButtonLink>}
         </div>
         <div className={s.movieBlock}>
-            {items.map((movie, idx: number) => {
-                return idx < 6 &&
-                    <MovieItem key={movie.id} movie={movie} baseUrl={baseUrl} posterSize={poster_sizes.w185}
-                               itemWidth={'185px'}/>
-            })}
+            {items.slice(0, 6).map(movie => (
+                <MovieItem
+                    key={movie.id}
+                    movie={movie}
+                    baseUrl={baseUrl}
+                    posterSize={poster_sizes.w185}
+                />
+            ))}
         </div>
     </section>
 }

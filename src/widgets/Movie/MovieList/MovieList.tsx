@@ -32,7 +32,6 @@ export const MovieList = ({
             key={movie.id}
             movie={movie}
             posterSize={poster_sizes.w185}
-            itemWidth="180px"
             baseUrl={baseUrl}
         />
     )

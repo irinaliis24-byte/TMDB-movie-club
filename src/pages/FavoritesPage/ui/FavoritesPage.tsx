@@ -15,7 +15,7 @@ export const FavoritesPage = () => {
         <div className={s.favoritesPage}>
             <BlockTitle>Favorite movies</BlockTitle>
             <div style={{display: 'flex', gap: '16px'}}>{favorites.map((movie) => (
-                <MovieItem key={movie.id} movie={movie} posterSize={poster_sizes.w185} itemWidth={'185px'} baseUrl={baseUrl}/>
+                <MovieItem key={movie.id} movie={movie} posterSize={poster_sizes.w185} baseUrl={baseUrl}/>
             ))}</div>
         </div>
     )

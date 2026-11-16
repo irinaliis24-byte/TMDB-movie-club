@@ -2,6 +2,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 30px;
 
     width: 100vw;
     position: relative;
@@ -33,6 +34,7 @@
     flex-direction: column;
     color: white;
     z-index: 1;
+    width: 100%;
 }
 
 .searchLabel {
@@ -64,10 +66,107 @@
     gap: 12px;
     align-items: center;
     margin-bottom: 24px;
+    min-width: 180px;
 
     font-family: var(--font-main), sans-serif;
     font-size: var(--font-size-base);
     align-self: end;
     color: var(--text-color);
     z-index: 1;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+
+/* Tablet */
+
+@media (max-width: 1023px) {
+    .backgroundContainer {
+        flex-direction: column;
+        justify-content: end;
+        align-items: flex-start;
+        min-height: 580px;
+        padding: 110px 30px 20px;
+        margin-bottom: 100px;
+        gap: 20px;
+    }
+
+    .welcomeBlock {
+        max-width: 550px;
+        margin-bottom: 160px;
+    }
+
+    .welcomeTitle {
+        font-size: clamp(68px, 10vw, 82px);
+        -webkit-text-stroke: 1.5px var(--text-color);
+        margin-bottom: 16px;
+    }
+
+    .backgroundMovieTitle {
+        font-size: 14px;
+        gap: 8px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+    .backgroundContainer {
+        flex-direction: column;
+        justify-content: end;
+        align-items: flex-start;
+
+        min-height: 520px;
+        padding: 110px 60px 30px;
+        margin-bottom: 70px;
+
+        background-position: center;
+    }
+
+    .welcomeBlock {
+        max-width: 100%;
+    }
+
+    .welcomeSubtitle {
+        font-size: 16px;
+    }
+
+    .welcomeTitle {
+        font-size: clamp(38px, 10vw, 52px);
+        -webkit-text-stroke: 1px var(--text-color);
+    }
+
+    .searchLabel {
+        padding-left: 0;
+        font-size: 14px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .backgroundMovieTitle {
+        align-self: flex-start;
+        flex-wrap: wrap;
+        margin-bottom: 0;
+        font-size: 13px;
+        gap: 10px;
+    }
+}
+
+/* Small mobile */
+
+@media (max-width: 380px) {
+    .backgroundContainer {
+        min-height: 480px;
+        padding: 100px 46px 24px;
+    }
+
+    .welcomeTitle {
+        font-size: 36px;
+    }
+
+    .welcomeSubtitle {
+        font-size: 14px;
+    }
 }

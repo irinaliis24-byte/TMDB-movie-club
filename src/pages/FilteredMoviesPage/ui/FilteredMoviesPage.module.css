@@ -18,3 +18,13 @@
 .moviesArea {
     grid-area: moviesArea;
 }
+
+@media (max-width: 1023px) {
+    .wrapper {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            'filterArea'
+            'moviesArea';
+        gap: 30px;
+    }
+}

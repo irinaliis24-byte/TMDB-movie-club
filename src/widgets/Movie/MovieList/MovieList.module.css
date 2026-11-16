@@ -4,3 +4,27 @@
     gap: 24px;
     margin-bottom: 32px;
 }
+
+/* Планшеты */
+@media (max-width: 992px) {
+    .list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+/* Небольшие планшеты */
+@media (max-width: 768px) {
+    .list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+/* Смартфоны */
+@media (max-width: 480px) {
+    .list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
