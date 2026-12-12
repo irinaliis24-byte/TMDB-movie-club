@@ -37,9 +37,9 @@ export const MovieDetailsPage = () => {
         return `${hours} h ${minutes} min`;
     }
 
-
     return <section className={s.main}>
         <section className={s.movieDetails}>
+            <button className={s.backButton} onClick={() => navigate(-1)}>Back</button>
             <img className={s.moviePoster} src={posterSrc} alt={imageAlt}/>
             <div className={s.movieInfo}>
                 <h2 className={s.movieTitle}>{movie.title}</h2>
@@ -53,7 +53,6 @@ export const MovieDetailsPage = () => {
                 <div className={s.genres}>{movie.genres.map((m) => <p key={m.id}
                                                                       className={s.genreName}>{m.name}</p>)}</div>
             </div>
-            <button className={s.backButton} onClick={() => navigate(-1)}>Back</button>
         </section>
         {credits && credits.cast.length > 0 &&
             <PersonsBlock title={'Actors'} items={credits?.cast} baseUrl={baseUrl}/>}

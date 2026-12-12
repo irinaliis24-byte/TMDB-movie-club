@@ -4,14 +4,19 @@
 }
 
 .movieDetails {
-    display: flex;
-    gap: 28px;
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    grid-template-rows: 60px 1fr;
+    grid-template-areas:
+    "backButton backButton"
+    "moviePoster movieInfo";
     margin: 80px 0 20px;
 }
 
 .moviePoster {
-    max-width: 320px;
+    max-width: 100%;
     border-radius: 16px;
+    grid-area: moviePoster;
 }
 
 .movieInfo {
@@ -19,6 +24,7 @@
     flex-direction: column;
     gap: 16px;
     font-family: var(--font-main), sans-serif;
+    grid-area: movieInfo;
 }
 
 .movieTitle {
@@ -50,13 +56,27 @@
 
 .backButton {
     height: fit-content;
-    padding: 4px 12px;
+    max-width: 200px;
+    padding: 4px 16px;
     border: 1px solid var(--border-color);
     border-radius: 16px;
     background-color: transparent;
     color: var(--text-color);
+    grid-area: backButton;
 }
 .backButton:hover {
     background-color: var(--card-bg);
     color: #0C0018FF;
+}
+
+@media (max-width: 767px) {
+    .movieDetails {
+        grid-template-columns: 1fr;
+        grid-template-rows: 40px 1fr;
+        grid-template-areas:
+    "backButton"
+    "moviePoster"
+    "movieInfo";
+        gap: 16px;
+    }
 }

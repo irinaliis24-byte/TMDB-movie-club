@@ -38,7 +38,7 @@ export const responseMovieByIdSchema = z.object({
     genres: z.array(genreSchema),
     homepage: z.string(),
     id: z.number(),
-    imdb_id: z.string(),
+    imdb_id: z.string().nullable(),
     origin_country: z.array(z.string()),
     original_language: z.string(),
     original_title: z.string(),

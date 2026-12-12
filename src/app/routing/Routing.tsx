@@ -6,7 +6,7 @@ import {FilteredMoviesPage} from '@/pages/FilteredMoviesPage';
 import {SearchPage} from '@/pages/SearchPage';
 import {FavoritesPage} from '@/pages/FavoritesPage';
 import {NotFoundPage} from '@/pages/NotFoundPage';
-import {MovieDetailsPage} from '@/pages/MovieDetailsPage/MovieDetailsPage.tsx';
+import {MovieDetailsPage} from '@/pages/MovieDetailsPage/ui/MovieDetailsPage.tsx';
 
 export const Routing = () => (
     <Routes>
