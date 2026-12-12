@@ -24,8 +24,9 @@ const parseGenres = (value: string | null): string[] =>
         : [];
 
 const parseRating = (value: string | null, fallback: number): number => {
+    if (value === null || value.trim() === '') return fallback;
     const parsed = Number(value);
-    return parsed !== 0 ? parsed : fallback;
+    return Number.isFinite(parsed) ? parsed : fallback;
 };
 
 const getFilterStateFromParams = (params: URLSearchParams): FilterState => ({
@@ -69,11 +70,13 @@ export const FilteredMoviesPage = () => {
 
     const appliedRatingFrom = Math.min(filters.ratingFrom, filters.ratingTo);
     const appliedRatingTo = Math.max(filters.ratingFrom, filters.ratingTo);
+    const debouncedRatingFrom = useDebounceValue(appliedRatingFrom);
+    const debouncedRatingTo = useDebounceValue(appliedRatingTo);
 
     const { data } = useGetFilteredMoviesQuery({
         with_genres: filters.genres.length ? filters.genres.join(',') : undefined,
-        'vote_average.gte': useDebounceValue(appliedRatingFrom),
-        'vote_average.lte': useDebounceValue(appliedRatingTo),
+        'vote_average.gte': debouncedRatingFrom,
+        'vote_average.lte': debouncedRatingTo,
         sort_by: filters.sortBy,
         page: currentPage,
     });
